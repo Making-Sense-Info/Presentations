@@ -51,7 +51,8 @@ function detectDeck(explicit) {
 		return toPosix(path.relative(ROOT, abs));
 	}
 
-	const cwd = process.cwd();
+	// npm scripts run with cwd = package root; INIT_CWD is where the user invoked npm.
+	const cwd = process.env.INIT_CWD || process.cwd();
 	const rel = path.relative(ROOT, cwd);
 	if (rel.startsWith("..") || path.isAbsolute(rel)) {
 		console.error("Not inside the Presentations repo");

@@ -44,7 +44,7 @@ Then from any deck folder:
 deck
 ```
 
-Same from the repo root: `npm start` or `node serve.mjs 2024/20241009-expert-group`.
+From a deck folder you can also run `npm start` (uses `INIT_CWD` to detect the deck). From the repo root: `npm start` (no auto-open) or `node serve.mjs 2024/20241009-expert-group`.
 
 ## GitHub Pages
 

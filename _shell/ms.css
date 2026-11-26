@@ -12,13 +12,31 @@
 	--ms-thumb: #fff;
 }
 
-html[data-theme="dark"],
-html[data-theme="dark"] .reveal {
+/* Dark mode: drive Reveal colors here so the toggle works even if theme CSS swap lags. */
+html[data-theme="dark"] {
+	--r-background-color: #191919;
+	--r-main-color: #fff;
+	--r-heading-color: #fff;
+	--r-link-color: #42affa;
+	--r-link-color-dark: #149bf9;
+	--r-link-color-hover: #5ebbfb;
+	--r-selection-background-color: #0579c8;
+	--r-selection-color: #fff;
 	--ms-chrome-fg: #e8e8e8;
 	--ms-chrome-bg: #1f1f1f;
 	--ms-chrome-border: #666;
 	--ms-track: #3a3a3a;
 	--ms-thumb: #f0f0f0;
+}
+
+html[data-theme="dark"] .reveal,
+html[data-theme="dark"] .reveal-viewport {
+	background: var(--r-background-color);
+	color: var(--r-main-color);
+}
+
+html[data-theme="dark"] .reveal .slide-number {
+	color: var(--r-main-color);
 }
 
 .reveal,
@@ -129,10 +147,14 @@ html[data-theme="dark"] .reveal {
 }
 
 .ms-theme-switch input {
+	/* Keep a real hit-target for the switch (zero-size inputs break some label clicks). */
+	appearance: none;
+	-webkit-appearance: none;
 	position: absolute;
+	inset: 0;
+	margin: 0;
 	opacity: 0;
-	width: 0;
-	height: 0;
+	cursor: pointer;
 }
 
 .ms-theme-label {
