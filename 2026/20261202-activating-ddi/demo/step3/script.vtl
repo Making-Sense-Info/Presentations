@@ -1,0 +1,14 @@
+input_data := loadCSV("../data.csv");
+
+input_with_metadata := input_data[calc 
+                                        identifier id := id,
+                                        gross := cast(gross, number)
+                                ];
+
+result := input_with_metadata   [calc 
+                                    net := case when status = "1" then gross * 0.75
+                                                when status = "2" then gross * 0.85
+                                                else cast(null, number)
+                                ];
+
+w <- writeCSV(result, "./output.csv");
