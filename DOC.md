@@ -25,6 +25,42 @@ Do not use `----` (four dashes). Put `---` / `--` alone on a line (blank lines a
 
 Wired in `_shell/slides.html` via `data-separator` / `data-separator-vertical` / `data-separator-notes` ([reveal.js Markdown](https://revealjs.com/markdown/)).
 
+## How it works
+
+One shared Reveal shell (`_shell/`), one local server at the repo root. Each deck keeps content only (`slides.md`, `deck.json`, assets) plus a tiny `index.html` stub that redirects into the shell with `?deck=…`.
+
+```mermaid
+flowchart LR
+  subgraph deck["Deck folder"]
+    MD["slides.md"]
+    IDX["index.html stub"]
+    DJ["deck.json"]
+  end
+
+  subgraph root["Repo root"]
+    NPM["npm start → serve.mjs"]
+    LS["live-server :8080"]
+  end
+
+  subgraph shell["_shell — single Reveal 6"]
+    SH["slides.html"]
+    CSS["ms.css"]
+    LOGO["logo.png"]
+  end
+
+  NPM -->|"detects deck via INIT_CWD"| LS
+  LS -->|"opens /deck/"| IDX
+  IDX -->|"redirect ?deck=…"| SH
+  SH -->|"CDN Reveal 6.0.2"| CDN["cdnjs reveal.js"]
+  SH -->|"loads"| MD
+  SH --> CSS
+  SH --> LOGO
+```
+
+`npm run sync-stubs` regenerates every deck `index.html` from [`_shell/deck-index.html`](./_shell/deck-index.html).
+
+Works the same on macOS, Linux, and Windows. No Python, Rust, or other language toolchain to install, and no project `npm install` / lockfile of local libs: Node + npm are enough, then `npm link` once and `npm start` (or `deck`) from a deck folder. Reveal and plugins load from CDN at runtime.
+
 ## Local run
 
 External Markdown needs a local HTTP server (not `file://`) rooted on the **repository root** (`Presentations/`). Serving only a deck subfolder cannot see `_shell/` (static servers do not expose `../`).
@@ -44,7 +80,7 @@ Then from any deck folder:
 deck
 ```
 
-From a deck folder you can also run `npm start` (uses `INIT_CWD` to detect the deck). From the repo root: `npm start` (no auto-open) or `node serve.mjs 2024/20241009-expert-group`.
+Same idea without the global command: from a deck folder, `npm start` (uses `INIT_CWD` to detect the deck). From the repo root: `npm start` (no auto-open) or `node serve.mjs 2024/20241009-expert-group`.
 
 ## GitHub Pages
 
