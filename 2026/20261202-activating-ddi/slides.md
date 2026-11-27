@@ -123,7 +123,7 @@ Without metadata
   </div>
 </div>
 
-Without metadata but with hand-made documentation
+Without metadata but with hand-made ad hoc documentation
 
 --
 
@@ -153,7 +153,7 @@ Without metadata but with hand-made documentation
   </div>
 </div>
 
-Generate ad hoc documentation from execution
+Generate automatically documentation from execution
 
 --
 
@@ -183,7 +183,9 @@ Generate ad hoc documentation from execution
   </div>
 </div>
 
-Define and activate metadata as an input for the transformation script
+Reverse the pattern:
+</br>
+Document first, transform from metadata
 
 --
 
@@ -213,7 +215,7 @@ Define and activate metadata as an input for the transformation script
   </div>
 </div>
 
-Define the full set of metadata and activate them directly
+Also include the business script in the metadata
 
 ---
 
@@ -264,31 +266,72 @@ Introduce standards for the transformation:
 ## SDTH
 
 - data lineage standard
+- extends `PROV` to track fine-grained statistical data transformations
+- distinction between:
+  - prospective provenance
+  - retrospective provenance
 - under the DDI Alliance umbrella
+
+--
+
+## SDTH
 
 <img src="./resources/sdth_diagram.png" alt="SDTH diagram" style="max-height:25rem;width:auto;max-width:85%;display:block;margin:0.5rem auto 0;">
 
 --
 
-### Lineage that documents itself
+### Trevas: a VTL engine
 
-Same VTL script, with Trevas:
+`vtl-prov` module
 
-- **a priori** - SDTH preview before run
-- **a posteriori** - SDTH after execution (local view, or push to a triple store)
+- prospective provenance: Preview before run
+- retrospective provenance: Produced during execution
 
-The transformation is no longer a black box.
+-> The transformation is no longer a black box.
 
-Documentation and transformation are sync.
+-> Documentation and transformation are sync.
+
+--
+
+### VTL script
+
+```vtl
+input_data := loadCSV("../data.csv");
+
+input_with_metadata := input_data[calc 
+                                        identifier id := id,
+                                        gross := cast(gross, number)
+                                ];
+
+result := input_with_metadata   [calc 
+                                    net := case when status = "1" then gross * 0.75
+                                                when status = "2" then gross * 0.85
+                                                else cast(null, number)
+                                ];
+
+w <- writeCSV(result, "./output.csv");
+```
+
+--
+
+### Workflow
+
+![step3-flow](resources/step3-flow.jpg)
+
+__
+
+### The problem
+
+The metadata is defined in the script
 
 ---
 
 ## Step 4 - Introduce DDI
 
-Document the dataset **a priori** in DDI - not only inside the VTL script:
+Document the dataset **a priori** in DDI:
 
 - variables
-- VTL roles (`Identifier` / `Measure` / …)
+- VTL roles (`Identifier`/`Measure`/`Attribute`)
 - types
 - code lists
 
@@ -301,7 +344,6 @@ Document the dataset **a priori** in DDI - not only inside the VTL script:
 | VTL role | `VariableRole` + controlled vocabulary |
 | Type | `ValueRepresentation` on `Variable` |
 | Code list | `CodeRepresentation` -> `CodeList` |
-| Dataset short name | convention - still open: Issue [#108](https://github.com/ddialliance/ddimodel/issues/108) |
 
 --
 
@@ -311,48 +353,28 @@ Document the dataset **a priori** in DDI - not only inside the VTL script:
 DDIInstance
 └─ ResourcePackage
    ├─ LogicalProduct
-   │  └─ DataRelationship → LogicalRecord "salary"
-   │       VariablesInRecord: id, status, gross
-   ├─ PhysicalInstance "salary"
-   │  └─ DataFileURI → ../data.csv
-   ├─ CategoryScheme (private / public)
+   │  └─ DataRelationship -> LogicalRecord "salary"
+   │       VariablesInRecord -> id, status, gross
+   ├─ PhysicalInstance -> "salary"
+   │  └─ DataFileURI -> ../data.csv
+   ├─ CategoryScheme -> private / public
    ├─ CodeList STATUS
-   │  └─ 1 → private · 2 → public
+   │  └─ 1 -> private - 2 -> public
    └─ VariableScheme
-      ├─ id     Identifier · Text
-      ├─ status Measure · String · VD STATUS
-      └─ gross  Measure · Decimal
+      ├─ id     -> Identifier - Text
+      ├─ status -> Measure - Text - VD STATUS
+      └─ gross  -> Measure - Decimal
 ```
 
 --
 
-### Today’s pattern
-
-```text
-DDI structure + CSV
-        +
-VTL script (kept outside DDI)
-        ↓
-   Trevas run
-        ↓
-   SDTH (local or triple store)
-```
-
-Structure from DDI.
-
-Transformation script stays outside.
-
----
-
-## Step 5
-
-Current workflow:
+### Workflow
 
 ![step4-flow](resources/step4-flow.jpg)
 
 --
 
-Current VTL script:
+### VTL script
 
 ```vtl
 input_with_metadata := loadDDI("./DDI.xml", "../data.csv");
@@ -367,7 +389,9 @@ result := input_with_metadata [calc
 w <- writeCSV(result, "./output.csv");
 ```
 
---
+---
+
+## Step 5
 
 Target workflow inspired from SDMX:
 
@@ -398,6 +422,20 @@ t := runDDI (
 ---
 
 ## Demo
+
+--
+
+## Tools
+
+TODO diagram
+
+--
+
+## Video
+
+(or backup sceeenshots)
+
+<p style="text-align:center;font-size:4.5em;line-height:1;margin:1.2rem 0 0;color:var(--r-main-color,#2a76dd);">↓</p>
 
 --
 
