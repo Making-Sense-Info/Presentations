@@ -29,8 +29,8 @@ Live catalog on GitHub Pages: [making-sense-info.github.io/Presentations](https:
 
 ### 2023
 
-- 2023 - [SDMX GC 2023](./2023/sdmx-gc-2023/slides.md)
 - 05/10/2023 - [VTL Task Force](./2023/20231005-vtl-roma/slides.md)
+- 2023 - [SDMX GC 2023](./2023/sdmx-gc-2023/slides.md)
 
 ## Local run
 

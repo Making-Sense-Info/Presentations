@@ -153,12 +153,14 @@
 
 			let title = deck.split("/").pop();
 			let lang = "en";
+			let license = "";
 			try {
 				const res = await fetch(new URL("deck.json", deckDir).href);
 				if (res.ok) {
 					const cfg = await res.json();
 					if (cfg.title) title = cfg.title;
 					if (cfg.lang) lang = cfg.lang;
+					if (typeof cfg.license === "string") license = cfg.license.trim();
 				}
 			} catch (_) {
 				/* optional */
@@ -193,6 +195,19 @@
 				pdfSeparateFragments: false,
 				plugins,
 			});
+
+			// License footnote on the title (first) slide only — from deck.json.
+			if (license) {
+				const first = document.querySelector(".reveal .slides > section");
+				const titleSlide =
+					first?.querySelector(":scope > section") || first;
+				if (titleSlide && !titleSlide.querySelector(".ms-slide-footer")) {
+					const footer = document.createElement("footer");
+					footer.className = "ms-slide-footer";
+					footer.textContent = license;
+					titleSlide.appendChild(footer);
+				}
+			}
 
 			if (!isPrintPdf) {
 				document.getElementById("pdf-export-btn")?.addEventListener("click", () => {

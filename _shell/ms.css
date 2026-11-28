@@ -64,12 +64,30 @@ html[data-theme="dark"] .reveal .slide-number {
 	box-shadow: none;
 }
 
+/* Title-slide license footnote (injected from deck.json) */
+.reveal .slides section .ms-slide-footer {
+	position: absolute;
+	left: 1.25rem;
+	right: 1.25rem;
+	bottom: 0.65rem;
+	margin: 0;
+	padding: 0;
+	text-align: center;
+	font-size: 0.42em;
+	font-weight: 400;
+	line-height: 1.3;
+	opacity: 0.55;
+	pointer-events: none;
+	z-index: 2;
+}
+
 /*
   Tall slides: scroll inside the slide when content overflows.
   Short slides: unchanged (overflow:auto shows no scrollbar; safe center keeps vertical centering).
 */
 .reveal .slides > section,
 .reveal .slides > section > section {
+	position: relative;
 	height: 100% !important;
 	max-height: 100%;
 	box-sizing: border-box;

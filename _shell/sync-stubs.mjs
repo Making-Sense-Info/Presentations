@@ -95,10 +95,11 @@ const catalog = deckDirs
 	})
 	.filter(Boolean)
 	.sort((a, b) => {
+		// Within a year: chronological (unknown dates last). Years themselves stay reverse-chrono below.
 		const aUnk = a.sortKey.endsWith("-99-99");
 		const bUnk = b.sortKey.endsWith("-99-99");
 		if (aUnk !== bUnk) return aUnk ? 1 : -1;
-		return b.sortKey.localeCompare(a.sortKey) || a.title.localeCompare(b.title);
+		return a.sortKey.localeCompare(b.sortKey) || a.title.localeCompare(b.title);
 	});
 
 const byYear = new Map();
