@@ -188,6 +188,9 @@
 				center: true,
 				slideNumber: "c/t",
 				hash: true,
+				// One on-screen slide (even if scrollable) → one PDF page; no blank spill pages.
+				pdfMaxPagesPerSlide: 1,
+				pdfSeparateFragments: false,
 				plugins,
 			});
 

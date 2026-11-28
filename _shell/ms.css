@@ -239,15 +239,15 @@ html[data-theme="dark"] #pdf-export-btn:hover {
 	display: none !important;
 }
 
-/* PDF / print: let slides grow, no inner scroll */
+/*
+  PDF / print: keep one slide = one page.
+  Do not expand scrollable slides onto extra pages (that caused blank pages).
+  Clip overflow instead — same framing as the on-screen slide viewport.
+*/
 .print-pdf .reveal .slides > section,
 .print-pdf .reveal .slides > section > section {
-	height: auto !important;
-	max-height: none !important;
-	overflow: visible !important;
-	display: block !important;
-	justify-content: initial;
-	align-items: initial;
+	overflow: hidden !important;
+	overscroll-behavior: auto;
 }
 
 @media print {
@@ -258,9 +258,6 @@ html[data-theme="dark"] #pdf-export-btn:hover {
 
 	.reveal .slides > section,
 	.reveal .slides > section > section {
-		height: auto !important;
-		max-height: none !important;
-		overflow: visible !important;
-		display: block !important;
+		overflow: hidden !important;
 	}
 }
