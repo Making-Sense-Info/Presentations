@@ -4,20 +4,34 @@
 
 ## What is DCAT?
 
-- Data catalogues
-- Lightweight vocabulary, no cardinalities
-- Implemented through profiles
+- A standard for data catalogues
+- Lightweight vocabulary, simple model, no cardinalities
+- Implemented through profiles (national, sectorial...)
+  - Examples: [DCAT-US](https://resources.data.gov/resources/dcat-us-3-updates/), [DCAT-AP](https://interoperable-europe.ec.europa.eu/collection/semic-support-centre/solution/dcat-application-profile-data-portals-europe/releases)
 
-Note: This will only appear in the speaker notes window.
+Note:
+- DCAT is a W3C Recommendation with a RDF vocabulary, currently in version 3
 
 --
 
-## Examples
+## The DCAT model
 
-- DCAT model 
-- DCAT-AP
+- <create simplified view, genre [ça](https://oercommons.org/courseware/lesson/94736/student/?section=6) mais plus compact et sans les erreurs>
+- [Full model](https://www.w3.org/TR/vocab-dcat-3/images/dcat-all-attributes.svg)
 
----
+--
+
+## What is a DCAT Application Profile
+
+- Additional classes/properties
+- Stricter cardinalities
+- Controlled vocabularies
+
+Note:
+- [mobilityDCAT-AP](https://mobilitydcat-ap.github.io/mobilityDCAT-AP/releases/3.0.0/) introduces a `MobilityDataStandard` class and a `mobilityTheme` mandatory property
+- [HealthDCAT-AP](https://data.health.europa.eu/healthdcat-ap/releases/latest/) defines a mandatory `healthCategory` property of datasets, which is bound to a [controlled vocabulary](https://hdeu-dcat.data.health.europa.eu/resource/authority/healthcategories/) (concept scheme, based on [Article 51]())
+
+--
 
 ## Shortcommings
 
@@ -30,6 +44,17 @@ Note: This will only appear in the speaker notes window.
 
 - FAIR
 - Sometimes it is even mandatory
+  - National profiles: DCAT-US, DCAT-AP-DONL, DCAT-AP.de, DCAT-AP-IT, DCAT-AP-ES...
+  - European profiles: DCAT-AP, DCAT-AP HVD, HealthDCAT-AP
+
+Note:
+- FAIR
+  - By definition, catalogues implemnent Findable and Accessible
+  - Interoperable and Reusable more difficult, necessitate variable-level documentation with concept references
+- Why am I talking about DCAT in a DDI conference?
+- [DCAT-AP now an ETSI standard](https://interoperable-europe.ec.europa.eu/interoperable-europe/news/etsi-standard-establishes-dcat-ap-reference-model) ([here](https://www.etsi.org/deliver/etsi_en/304100_304199/304199/01.01.01_60/en_304199v010101p.pdf))
+- DCAT-AP HVD extends DCAT-AP (e.g. adds `dcatap:hvdCategory`)
+- HealthDCAT-AP explicitly referenced in [Implementing Regulation](https://eur-lex.europa.eu/eli/reg_impl/2026/2098/oj/eng) of Article 77 of the [EHDS Regulation](https://eur-lex.europa.eu/eli/reg/2025/327/oj/eng)
 
 ---
 
@@ -48,36 +73,6 @@ Note: This will only appear in the speaker notes window.
 ## Example: DDI-L to HealthDCAT-AP
 
 - Description
-
---
-
-### Dedicator
-
-![Dedicator home](resources/dedicator-home.png)
-
---
-
-### H-DCAT validation report
-
-![Dedicator validation](resources/dedicator-validation.png)
-
---
-
-### H-DCAT produced
-
-![Dedicator HealthDCAT result](resources/dedicator-HDCAT-result.png)
-
---
-
-### Tree view
-
-![Dedicator tree](resources/dedicator-tree.png)
-
---
-
-### Bubble view
-
-![Dedicator bubble](resources/dedicator-bubble.png)
 
 ---
 
