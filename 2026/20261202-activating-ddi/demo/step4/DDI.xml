@@ -1,0 +1,302 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<DDIInstance
+    xmlns="ddi:instance:3_3"
+    xmlns:r="ddi:reusable:3_3"
+    xmlns:g="ddi:group:3_3"
+    xmlns:s="ddi:studyunit:3_3"
+    xmlns:l="ddi:logicalproduct:3_3"
+    xmlns:pi="ddi:physicalinstance:3_3"
+    isUniversallyUnique="true">
+
+  <r:URN>urn:ddi:info.making-sense:eddi-demo-instance:1.0.0</r:URN>
+  <r:Agency>info.making-sense</r:Agency>
+  <r:ID>eddi-demo-instance</r:ID>
+  <r:Version>1.0.0</r:Version>
+
+  <g:ResourcePackage isUniversallyUnique="true">
+    <r:URN>urn:ddi:info.making-sense:eddi-demo-rp:1.0.0</r:URN>
+    <r:Agency>info.making-sense</r:Agency>
+    <r:ID>eddi-demo-rp</r:ID>
+    <r:Version>1.0.0</r:Version>
+
+    <l:LogicalProduct isUniversallyUnique="true">
+      <r:URN>urn:ddi:info.making-sense:eddi-demo-lp:1.0.0</r:URN>
+      <r:Agency>info.making-sense</r:Agency>
+      <r:ID>eddi-demo-lp</r:ID>
+      <r:Version>1.0.0</r:Version>
+      <l:LogicalProductName>
+        <r:String xml:lang="en">Logical product for salary</r:String>
+        <r:String xml:lang="fr">Produit logique pour salaires</r:String>
+      </l:LogicalProductName>
+
+      <l:DataRelationship isUniversallyUnique="true">
+        <r:URN>urn:ddi:info.making-sense:eddi-demo-dr:1.0.0</r:URN>
+        <r:Agency>info.making-sense</r:Agency>
+        <r:ID>eddi-demo-dr</r:ID>
+        <r:Version>1.0.0</r:Version>
+        <l:DataRelationshipName>
+          <r:String xml:lang="en">DataRelationship for physical instance salary</r:String>
+        </l:DataRelationshipName>
+
+        <l:LogicalRecord isUniversallyUnique="true">
+          <r:URN>urn:ddi:info.making-sense:eddi-demo-lr:1.0.0</r:URN>
+          <r:Agency>info.making-sense</r:Agency>
+          <r:ID>eddi-demo-lr</r:ID>
+          <r:Version>1.0.0</r:Version>
+          <l:LogicalRecordName>
+            <r:String xml:lang="en">salary</r:String>
+          </l:LogicalRecordName>
+          <r:Label>
+            <r:Content xml:lang="en">Variables contained in salary</r:Content>
+            <r:Content xml:lang="fr">Variables contenues dans salary</r:Content>
+          </r:Label>
+          <l:VariablesInRecord>
+            <l:VariableUsedReference>
+              <r:URN>urn:ddi:info.making-sense:eddi-demo-var-id:1.0.0</r:URN>
+              <r:TypeOfObject>Variable</r:TypeOfObject>
+            </l:VariableUsedReference>
+            <l:VariableUsedReference>
+              <r:URN>urn:ddi:info.making-sense:eddi-demo-var-status:1.0.0</r:URN>
+              <r:TypeOfObject>Variable</r:TypeOfObject>
+            </l:VariableUsedReference>
+            <l:VariableUsedReference>
+              <r:URN>urn:ddi:info.making-sense:eddi-demo-var-gross:1.0.0</r:URN>
+              <r:TypeOfObject>Variable</r:TypeOfObject>
+            </l:VariableUsedReference>
+          </l:VariablesInRecord>
+        </l:LogicalRecord>
+      </l:DataRelationship>
+    </l:LogicalProduct>
+
+    <pi:PhysicalInstance isUniversallyUnique="true">
+      <r:URN>urn:ddi:info.making-sense:eddi-demo-pi-salary:1.0.0</r:URN>
+      <r:Agency>info.making-sense</r:Agency>
+      <r:ID>eddi-demo-pi-salary</r:ID>
+      <r:Version>1.0.0</r:Version>
+      <r:UserID typeOfUserID="programmatic-name">salary</r:UserID>
+      <r:UserID typeOfUserID="LocalID">salary</r:UserID>
+      <r:Citation>
+        <r:Title>
+          <r:String xml:lang="en">Salary microdata</r:String>
+          <r:String xml:lang="fr">Microdonnées salaires</r:String>
+        </r:Title>
+      </r:Citation>
+      <r:DataRelationshipReference>
+        <r:URN>urn:ddi:info.making-sense:eddi-demo-dr:1.0.0</r:URN>
+        <r:TypeOfObject>DataRelationship</r:TypeOfObject>
+      </r:DataRelationshipReference>
+      <pi:DataFileIdentification>
+        <pi:DataFileURI>../data.csv</pi:DataFileURI>
+      </pi:DataFileIdentification>
+    </pi:PhysicalInstance>
+
+    <l:CategoryScheme isUniversallyUnique="true">
+      <r:URN>urn:ddi:info.making-sense:eddi-demo-cs-status:1.0.0</r:URN>
+      <r:Agency>info.making-sense</r:Agency>
+      <r:ID>eddi-demo-cs-status</r:ID>
+      <r:Version>1.0.0</r:Version>
+      <l:CategorySchemeName>
+        <r:String xml:lang="en">Employment status categories</r:String>
+        <r:String xml:lang="fr">Catégories de statut d'emploi</r:String>
+      </l:CategorySchemeName>
+
+      <l:Category isUniversallyUnique="true">
+        <r:URN>urn:ddi:info.making-sense:eddi-demo-cat-private:1.0.0</r:URN>
+        <r:Agency>info.making-sense</r:Agency>
+        <r:ID>eddi-demo-cat-private</r:ID>
+        <r:Version>1.0.0</r:Version>
+        <r:UserID typeOfUserID="LocalID">status:1</r:UserID>
+        <r:Label>
+          <r:Content xml:lang="en">Private sector</r:Content>
+          <r:Content xml:lang="fr">Privé</r:Content>
+        </r:Label>
+      </l:Category>
+
+      <l:Category isUniversallyUnique="true">
+        <r:URN>urn:ddi:info.making-sense:eddi-demo-cat-public:1.0.0</r:URN>
+        <r:Agency>info.making-sense</r:Agency>
+        <r:ID>eddi-demo-cat-public</r:ID>
+        <r:Version>1.0.0</r:Version>
+        <r:UserID typeOfUserID="LocalID">status:2</r:UserID>
+        <r:Label>
+          <r:Content xml:lang="en">Public sector</r:Content>
+          <r:Content xml:lang="fr">Public</r:Content>
+        </r:Label>
+      </l:Category>
+    </l:CategoryScheme>
+
+    <l:CodeListScheme isUniversallyUnique="true">
+      <r:URN>urn:ddi:info.making-sense:eddi-demo-cls:1.0.0</r:URN>
+      <r:Agency>info.making-sense</r:Agency>
+      <r:ID>eddi-demo-cls</r:ID>
+      <r:Version>1.0.0</r:Version>
+
+      <l:CodeList isUniversallyUnique="true">
+        <r:URN>urn:ddi:info.making-sense:eddi-demo-cl-status:1.0.0</r:URN>
+        <r:Agency>info.making-sense</r:Agency>
+        <r:ID>eddi-demo-cl-status</r:ID>
+        <r:Version>1.0.0</r:Version>
+        <r:UserID typeOfUserID="LocalID">STATUS</r:UserID>
+        <l:CodeListName>
+          <r:String xml:lang="en">STATUS</r:String>
+        </l:CodeListName>
+        <r:Label>
+          <r:Content xml:lang="en">Employment status (1 = private, 2 = public)</r:Content>
+          <r:Content xml:lang="fr">Statut d'emploi (1 = privé, 2 = public)</r:Content>
+        </r:Label>
+        <r:RecommendedDataType controlledVocabularyURN="urn:ddi:int.ddi.cv:DataType:1.1.2">
+          String
+        </r:RecommendedDataType>
+        <r:CategorySchemeReference>
+          <r:URN>urn:ddi:info.making-sense:eddi-demo-cs-status:1.0.0</r:URN>
+          <r:TypeOfObject>CategoryScheme</r:TypeOfObject>
+        </r:CategorySchemeReference>
+
+        <l:Code isUniversallyUnique="true">
+          <r:URN>urn:ddi:info.making-sense:eddi-demo-code-private:1.0.0</r:URN>
+          <r:Agency>info.making-sense</r:Agency>
+          <r:ID>eddi-demo-code-private</r:ID>
+          <r:Version>1.0.0</r:Version>
+          <r:UserID typeOfUserID="LocalID">STATUS:1</r:UserID>
+          <r:CategoryReference>
+            <r:URN>urn:ddi:info.making-sense:eddi-demo-cat-private:1.0.0</r:URN>
+            <r:TypeOfObject>Category</r:TypeOfObject>
+          </r:CategoryReference>
+          <r:Value>1</r:Value>
+        </l:Code>
+
+        <l:Code isUniversallyUnique="true">
+          <r:URN>urn:ddi:info.making-sense:eddi-demo-code-public:1.0.0</r:URN>
+          <r:Agency>info.making-sense</r:Agency>
+          <r:ID>eddi-demo-code-public</r:ID>
+          <r:Version>1.0.0</r:Version>
+          <r:UserID typeOfUserID="LocalID">STATUS:2</r:UserID>
+          <r:CategoryReference>
+            <r:URN>urn:ddi:info.making-sense:eddi-demo-cat-public:1.0.0</r:URN>
+            <r:TypeOfObject>Category</r:TypeOfObject>
+          </r:CategoryReference>
+          <r:Value>2</r:Value>
+        </l:Code>
+      </l:CodeList>
+    </l:CodeListScheme>
+
+    <l:VariableScheme isUniversallyUnique="true">
+      <r:URN>urn:ddi:info.making-sense:eddi-demo-vs:1.0.0</r:URN>
+      <r:Agency>info.making-sense</r:Agency>
+      <r:ID>eddi-demo-vs</r:ID>
+      <r:Version>1.0.0</r:Version>
+
+      <l:Variable isUniversallyUnique="true">
+        <r:URN>urn:ddi:info.making-sense:eddi-demo-var-id:1.0.0</r:URN>
+        <r:Agency>info.making-sense</r:Agency>
+        <r:ID>eddi-demo-var-id</r:ID>
+        <r:Version>1.0.0</r:Version>
+        <r:UserID typeOfUserID="LocalID">id</r:UserID>
+        <l:VariableName>
+          <r:String xml:lang="en">id</r:String>
+        </l:VariableName>
+        <r:Label>
+          <r:Content xml:lang="en">Person identifier</r:Content>
+          <r:Content xml:lang="fr">Identifiant de la personne</r:Content>
+        </r:Label>
+        <r:Description>
+          <r:Content xml:lang="en">Unique person key</r:Content>
+          <r:Content xml:lang="fr">Clé personne unique</r:Content>
+        </r:Description>
+        <l:VariableRepresentation>
+          <l:VariableRole controlledVocabularyURN="urn:ddi:info.making-sense:VtlRole:1.0.0">
+            Identifier
+          </l:VariableRole>
+          <r:TextRepresentation maxLength="20">
+            <r:RecommendedDataType controlledVocabularyURN="urn:ddi:int.ddi.cv:DataType:1.1.2">
+              String
+            </r:RecommendedDataType>
+          </r:TextRepresentation>
+        </l:VariableRepresentation>
+      </l:Variable>
+
+      <l:Variable isUniversallyUnique="true">
+        <r:URN>urn:ddi:info.making-sense:eddi-demo-var-status:1.0.0</r:URN>
+        <r:Agency>info.making-sense</r:Agency>
+        <r:ID>eddi-demo-var-status</r:ID>
+        <r:Version>1.0.0</r:Version>
+        <r:UserID typeOfUserID="LocalID">status</r:UserID>
+        <l:VariableName>
+          <r:String xml:lang="en">status</r:String>
+        </l:VariableName>
+        <r:Label>
+          <r:Content xml:lang="en">Employment status</r:Content>
+          <r:Content xml:lang="fr">Statut d'emploi</r:Content>
+        </r:Label>
+        <r:Description>
+          <r:Content xml:lang="en">1 = private (net = gross × 0.75), 2 = public (net = gross × 0.85).</r:Content>
+          <r:Content xml:lang="fr">1 = privé (net = brut × 0.75), 2 = public (net = brut × 0.85).</r:Content>
+        </r:Description>
+        <l:VariableRepresentation>
+          <l:VariableRole controlledVocabularyURN="urn:ddi:info.making-sense:VtlRole:1.0.0">
+            Measure
+          </l:VariableRole>
+          <r:CodeRepresentation>
+            <r:RecommendedDataType controlledVocabularyURN="urn:ddi:int.ddi.cv:DataType:1.1.2">
+              String
+            </r:RecommendedDataType>
+            <r:CodeListReference>
+              <r:URN>urn:ddi:info.making-sense:eddi-demo-cl-status:1.0.0</r:URN>
+              <r:TypeOfObject>CodeList</r:TypeOfObject>
+            </r:CodeListReference>
+          </r:CodeRepresentation>
+        </l:VariableRepresentation>
+      </l:Variable>
+
+      <l:Variable isUniversallyUnique="true">
+        <r:URN>urn:ddi:info.making-sense:eddi-demo-var-gross:1.0.0</r:URN>
+        <r:Agency>info.making-sense</r:Agency>
+        <r:ID>eddi-demo-var-gross</r:ID>
+        <r:Version>1.0.0</r:Version>
+        <r:UserID typeOfUserID="LocalID">gross</r:UserID>
+        <l:VariableName>
+          <r:String xml:lang="en">gross</r:String>
+        </l:VariableName>
+        <r:Label>
+          <r:Content xml:lang="en">Gross salary</r:Content>
+          <r:Content xml:lang="fr">Salaire brut</r:Content>
+        </r:Label>
+        <r:Description>
+          <r:Content xml:lang="en">Gross annual salary</r:Content>
+          <r:Content xml:lang="fr">Salaire brut annuel</r:Content>
+        </r:Description>
+        <l:VariableRepresentation>
+          <l:VariableRole controlledVocabularyURN="urn:ddi:info.making-sense:VtlRole:1.0.0">
+            Measure
+          </l:VariableRole>
+          <r:NumericRepresentation>
+            <r:RecommendedDataType controlledVocabularyURN="urn:ddi:int.ddi.cv:DataType:1.1.2">
+              Decimal
+            </r:RecommendedDataType>
+            <r:NumericTypeCode controlledVocabularyURN="urn:ddi:int.ddi.cv:NumericType:1.1.0">
+              Decimal
+            </r:NumericTypeCode>
+          </r:NumericRepresentation>
+        </l:VariableRepresentation>
+      </l:Variable>
+    </l:VariableScheme>
+  </g:ResourcePackage>
+
+  <s:StudyUnit isUniversallyUnique="true">
+    <r:URN>urn:ddi:info.making-sense:eddi-demo-su:1.0.0</r:URN>
+    <r:Agency>info.making-sense</r:Agency>
+    <r:ID>eddi-demo-su</r:ID>
+    <r:Version>1.0.0</r:Version>
+    <r:Citation>
+      <r:Title>
+        <r:String xml:lang="en">Demo study</r:String>
+        <r:String xml:lang="fr">Étude démo</r:String>
+      </r:Title>
+    </r:Citation>
+    <r:PhysicalInstanceReference>
+      <r:URN>urn:ddi:info.making-sense:eddi-demo-pi-salary:1.0.0</r:URN>
+      <r:TypeOfObject>PhysicalInstance</r:TypeOfObject>
+    </r:PhysicalInstanceReference>
+  </s:StudyUnit>
+
+</DDIInstance>
