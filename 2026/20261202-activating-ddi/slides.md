@@ -425,13 +425,29 @@ t := runDDI (
 
 --
 
-## Tools
+### Step 1
 
-TODO diagram
+![Step1 demo](./resources/demo/step1.png)
 
 --
 
-## Video
+### Step 2
+
+![Step2 demo](./resources/demo/step2.png)
+
+--
+
+## VTL Tools
+
+<img src="resources/tools-diagram.png" alt="Vestal consumes DDI file and VTL script; Trevas is the VTL engine library inside Vestal" style="max-height:20rem;width:auto;max-width:85%;display:block;margin:0.4rem auto 0;">
+
+\* Vestal is Trevas in VS Code — on steroids.
+
+--
+
+## Step 3 & 4
+
+[Video](TODO)
 
 (or backup sceeenshots)
 
@@ -439,85 +455,39 @@ TODO diagram
 
 --
 
-### Step 1
+## Step 3
 
-```python
-"""Step 1 — bare CSV, no metadata.
-
-status: 1 = private, 2 = public
-net = gross * 0.75 (private) | gross * 0.85 (public)
-"""
-
-import csv
-from pathlib import Path
-
-INPUT = Path(__file__).resolve().parent.parent / "data.csv"
-OUTPUT = Path(__file__).resolve().parent / "output.csv"
-
-RATE = {1: 0.75, 2: 0.85}
-
-with INPUT.open(newline="", encoding="utf-8") as fin, OUTPUT.open(
-    "w", newline="", encoding="utf-8"
-) as fout:
-    reader = csv.DictReader(fin)
-    writer = csv.DictWriter(fout, fieldnames=["id", "status", "gross", "net"])
-    writer.writeheader()
-
-    for row in reader:
-        status = int(row["status"])
-        gross = float(row["gross"])
-        writer.writerow(
-            {
-                "id": row["id"],
-                "status": status,
-                "gross": gross,
-                "net": round(gross * RATE[status], 2),
-            }
-        )
-
-print(f"Wrote {OUTPUT}")
-```
+![Step3-1 demo](./resources/demo/step3-1.png)
 
 --
 
-### Step 2
+## Step 3
 
-```markdown
-# Net salary calculation
+![Step3-2 demo](./resources/demo/step3-2.png)
 
-Simple documentation of the Python script in `../step1/script.py`.
+--
 
-## Input
+## Step 3
 
-CSV file `../data.csv`:
+![Step3-3 demo](./resources/demo/step3-3.png)
 
-| Column   | Meaning                          |
-| -------- | -------------------------------- |
-| `id`     | Person identifier                |
-| `status` | `1` = private, `2` = public      |
-| `gross`  | Gross salary                     |
+--
 
-## Rule
+## Step 4
 
-| Status  | Code | Net salary        |
-| ------- | ---- | ----------------- |
-| Private | `1`  | `gross × 0.75`    |
-| Public  | `2`  | `gross × 0.85`    |
+![Step4-1 demo](./resources/demo/step4-1.png)
 
-## Output
+--
 
-CSV file `../step1/output.csv` with the same columns plus `net`.
+## Step 4
 
-## How to run
+![Step4-2 demo](./resources/demo/step4-2.png)
 
-\```sh
-python3 ../step1/script.py
-\```
+--
 
-## Note
+## Step 4
 
-This documentation was written after the script. If the script or this file changes without the other, they can drift apart.
-```
+![Step4-3 demo](./resources/demo/step4-3.png)
 
 ---
 
