@@ -16,8 +16,45 @@ Note:
 
 ## The DCAT model
 
-- <create simplified view, genre [ça](https://oercommons.org/courseware/lesson/94736/student/?section=6) mais plus compact et sans les erreurs>
-- [Full model](https://www.w3.org/TR/vocab-dcat-3/images/dcat-all-attributes.svg)
+<div class="mermaid" style="width:90%">
+flowchart TB
+  Catalog["dcat:Catalog"]
+  Resource["dcat:Resource"]
+  CatalogRecord["dcat:CatalogRecord"]
+  Dataset["dcat:Dataset"]
+  DataService["dcat:DataService"]
+  Distribution["dcat:Distribution"]
+  DatasetSeries["dcat:DatasetSeries"]
+  Catalog -->|dcat:resource| Resource
+  Catalog -->|dcat:record| CatalogRecord
+  Catalog -->|dcat:dataset| Dataset
+  Catalog -->|dcat:service| DataService
+  CatalogRecord -->|foaf:primaryTopic| Resource
+  Dataset -.->|subClassOf| Resource
+  DataService -.->|subClassOf| Resource
+  Catalog -.->|subClassOf| Dataset
+  DatasetSeries -.->|subClassOf| Dataset
+  Dataset -->|dcat:distribution| Distribution
+  DataService -->|dcat:servesDataset| Dataset
+  Distribution -->|dcat:accessService| DataService
+  Dataset -->|dcat:inSeries| DatasetSeries
+  classDef cCatalog fill:#F7E08A,stroke:#333,color:#111
+  classDef cResource fill:#F0A0A0,stroke:#333,color:#111
+  classDef cRecord fill:#9EC5E8,stroke:#333,color:#111
+  classDef cDataset fill:#D9D9D9,stroke:#333,color:#111
+  classDef cService fill:#A8D5A2,stroke:#333,color:#111
+  classDef cDist fill:#C9B1E0,stroke:#333,color:#111
+  classDef cSeries fill:#F0B27A,stroke:#333,color:#111
+  class Catalog cCatalog
+  class Resource cResource
+  class CatalogRecord cRecord
+  class Dataset cDataset
+  class DataService cService
+  class Distribution cDist
+  class DatasetSeries cSeries
+</div>
+
+[Full model](https://www.w3.org/TR/vocab-dcat-3/images/dcat-all-attributes.svg)
 
 --
 
