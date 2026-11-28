@@ -276,7 +276,7 @@ Introduce standards for the transformation:
 
 ## SDTH
 
-<img src="./resources/sdth_diagram.png" alt="SDTH diagram" style="max-height:25rem;width:auto;max-width:85%;display:block;margin:0.5rem auto 0;">
+<img src="resources/sdth_diagram.png" alt="SDTH diagram" style="max-height:25rem;width:auto;max-width:85%;display:block;margin:0.5rem auto 0;">
 
 --
 

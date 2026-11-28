@@ -35,7 +35,7 @@
 
 Generic use of standards in statistical process
 
-![](img/gsbpm-std.png)
+![](resources/gsbpm-std.png)
 
 --
 
@@ -59,7 +59,7 @@ Build a statistical register of individuals and dwellings based on the linkage o
 
 See also [ISI presentation](https://www.isi2023.org/abstracts/submission/1611/view/)
 
-![](img/resil.png)
+![](resources/resil.png)
 
 --
 
@@ -101,13 +101,13 @@ See also [ISI presentation](https://www.isi2023.org/abstracts/submission/1611/vi
 
 ## Technical workflow
 
-<img src="img/validation-flowchart.png" width="70%">
+<img src="resources/validation-flowchart.png" width="70%">
 
 --
 
 # Examples
 
-![](img/example.png)
+![](resources/example.png)
 
 ---
 

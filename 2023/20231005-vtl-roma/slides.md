@@ -64,7 +64,7 @@ Datasets:
 
 ## Flowchart
 
-![Flowchart](./mermaid_script.svg)
+![Flowchart](resources/mermaid_script.svg)
 
 --
 

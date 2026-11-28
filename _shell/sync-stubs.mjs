@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/** Refresh deck index.html stubs and the GitHub Pages root catalog. */
+/** Refresh deck index.html stubs and the root catalog. */
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -7,6 +7,8 @@ import { fileURLToPath } from "node:url";
 const shellDir = path.dirname(fileURLToPath(import.meta.url));
 const root = path.dirname(shellDir);
 const indexTpl = fs.readFileSync(path.join(shellDir, "deck-index.html"), "utf8");
+const pkg = JSON.parse(fs.readFileSync(path.join(root, "package.json"), "utf8"));
+const catalogTitle = pkg.catalogTitle || "Presentations";
 
 function walk(dir, out = []) {
 	for (const name of fs.readdirSync(dir)) {
@@ -46,7 +48,6 @@ function resolveDate(rel, cfg) {
 		}
 		const yearOnly = raw.match(/^(\d{4})$/);
 		if (yearOnly) {
-			// Sort after dated talks in the same year when only the year is known.
 			return { label: yearOnly[1], sortKey: `${yearOnly[1]}-99-99` };
 		}
 		return { label: raw, sortKey: raw };
@@ -93,7 +94,12 @@ const catalog = deckDirs
 		return { rel, title, label, sortKey, year };
 	})
 	.filter(Boolean)
-	.sort((a, b) => a.sortKey.localeCompare(b.sortKey) || a.title.localeCompare(b.title));
+	.sort((a, b) => {
+		const aUnk = a.sortKey.endsWith("-99-99");
+		const bUnk = b.sortKey.endsWith("-99-99");
+		if (aUnk !== bUnk) return aUnk ? 1 : -1;
+		return b.sortKey.localeCompare(a.sortKey) || a.title.localeCompare(b.title);
+	});
 
 const byYear = new Map();
 for (const entry of catalog) {
@@ -102,7 +108,7 @@ for (const entry of catalog) {
 }
 
 const yearSections = [...byYear.entries()]
-	.sort(([a], [b]) => a.localeCompare(b))
+	.sort(([a], [b]) => b.localeCompare(a))
 	.map(([year, entries]) => {
 		const items = entries
 			.map((e) => {
@@ -119,7 +125,7 @@ const siteIndex = `<!doctype html>
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Making Sense presentations</title>
+  <title>${escapeHtml(catalogTitle)}</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">
@@ -153,7 +159,7 @@ const siteIndex = `<!doctype html>
 <body>
   <header>
     <img src="./_shell/making_sense_logo_2025_simple.png" width="64" height="64" alt="Making Sense">
-    <h1>Making Sense presentations</h1>
+    <h1>${escapeHtml(catalogTitle)}</h1>
   </header>
 
 ${yearSections}

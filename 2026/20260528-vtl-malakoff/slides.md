@@ -62,7 +62,7 @@ _28/05/2026_
 
 #### Local workflow
 
-<img src="nico-vtl-task-force-tck.001.png" width="90%">
+<img src="resources/nico-vtl-task-force-tck.001.png" width="90%">
 
 --
 
@@ -70,7 +70,7 @@ _28/05/2026_
 
 #### Zip content
 
-![](directory.png)
+![](resources/directory.png)
 
 --
 
@@ -78,7 +78,7 @@ _28/05/2026_
 
 #### Input/Output example
 
-![](dataset.png)
+![](resources/dataset.png)
 
 --
 

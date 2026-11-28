@@ -17,7 +17,7 @@ The European Interoperability Reference Architecture (EIRA) uses ArchiMate (and 
 
 --
 
-<img src="full_framework.png">
+<img src="resources/full_framework.png">
 
 The ArchiMate framework
 
@@ -30,7 +30,7 @@ Behavior refers to the processes and functions performed by the active structure
 
 --
 
-<img src="capability-planning.png">
+<img src="resources/capability-planning.png">
 
 Example: capability planning
 
@@ -38,7 +38,7 @@ Example: capability planning
 
 --
 
-<img src="application-structure.png">
+<img src="resources/application-structure.png">
 
 Example: application structure
 
@@ -86,7 +86,7 @@ CSDA redone from scratch
 
 --
 
-<img src="gamso-overview.png">
+<img src="resources/gamso-overview.png">
 
 Example: GAMSO Overview
 
@@ -105,7 +105,7 @@ Note:
 
 --
 
-<img src="target-capabilities.png">
+<img src="resources/target-capabilities.png">
 
 Example: target capabilities
 
@@ -114,7 +114,7 @@ Describe target system in terms of capabilities and business functions
 
 --
 
-<img src="followup-collection.png"  width="60%" height="60%">
+<img src="resources/followup-collection.png"  width="60%" height="60%">
 
 Example: specific data collection
 

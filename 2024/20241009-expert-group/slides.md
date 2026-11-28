@@ -5,12 +5,12 @@ Glenn Tice, BIS Monetary and Economics IT / Nicolas Laval, Lead tech - Making Se
 2024 SDMX Experts Workshop
 
 <div class="logo-container">
-<img width="30%" alt="BIS" src="./img/BIS-logo.png" />
-<img width="35%" alt="MS" src="./img/MS-logo.svg" />
+<img width="30%" alt="BIS" src="resources/BIS-logo.png" />
+<img width="35%" alt="MS" src="resources/MS-logo.svg" />
 </div>
 
 <div class="logo-container">
-<img width="15%" alt="SDMX-IO" src="./img/SDMX-IO-logo.png" />
+<img width="15%" alt="SDMX-IO" src="resources/SDMX-IO-logo.png" />
 </div>
 
 ---
@@ -34,7 +34,7 @@ Glenn Tice, BIS Monetary and Economics IT / Nicolas Laval, Lead tech - Making Se
 - Centres on the **Transformation Scheme** artefact which **encapsulates a VTL program**
 - Allows VTL to be stored and exchanged in the same way as other SDMX structures
 
-![](./img/VTL-ML.png)
+![](resources/VTL-ML.png)
 
 --
 
@@ -42,17 +42,17 @@ Glenn Tice, BIS Monetary and Economics IT / Nicolas Laval, Lead tech - Making Se
 
 - SDMX artefacts can be referenced in VTL code using full or partial URNs
 
-![](./img/VTL-SDMX-code-1.png)
+![](resources/VTL-SDMX-code-1.png)
 
 - Or, by user defined aliases defined using VTL Mapping Schemes which allow SDMX artefacts to be given symbolic names
 
-![](./img/VTL-SDMX-code-2.png)
+![](resources/VTL-SDMX-code-2.png)
 
 --
 
 ## FMR support for storage and exchange of VTL
 
-![](./img/FMR.png)
+![](resources/FMR.png)
 
 - All VTL structures supported in FMR 11
 - VTL syntax checking on structure submission
@@ -79,7 +79,7 @@ Glenn Tice, BIS Monetary and Economics IT / Nicolas Laval, Lead tech - Making Se
 
 - A Transformation Scheme is constructed with a single Transformation
 
-![](./img/VTL-SDMX-code-3.png)
+![](resources/VTL-SDMX-code-3.png)
 
 On submission of the Transformation Scheme to the metadata registry, FMR will:
 
@@ -94,11 +94,11 @@ On submission of the Transformation Scheme to the metadata registry, FMR will:
 
 ## Executing a VTL program using Trevas and FMR
 
-![](./img/FMR-Trevas.png)
+![](resources/FMR-Trevas.png)
 
 ---
 
-## [![Trevas logo](./img/Trevas-logo.jpg)](http://trevas.info/)
+## [![Trevas logo](resources/Trevas-logo.jpg)](http://trevas.info/)
 
 ![Maven Central Version](https://img.shields.io/maven-central/v/fr.insee.trevas/trevas-parent)
 
@@ -146,7 +146,7 @@ Example:
 - Desktop app
 - Validating data using DDI
 
-![](./img/Trevas-Desktop.png)
+![](resources/Trevas-Desktop.png)
 
 _[CASD](https://www.casd.eu/en/) - Secure Data Access Center_
 
@@ -158,7 +158,7 @@ _[CASD](https://www.casd.eu/en/) - Secure Data Access Center_
 
 --
 
-![](./img/detailled-diag.svg)
+![](resources/detailled-diag.svg)
 
 --
 

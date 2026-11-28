@@ -12,7 +12,7 @@
 
 --
 
-![](./detailled-diag.svg)
+![](resources/detailled-diag.svg)
 
 --
 
@@ -33,13 +33,13 @@
 
 #### v1 - Operational today in Trevas
 
-![](./sdmx-vtl-v1.png)
+![](resources/sdmx-vtl-v1.png)
 
 --
 
 #### v2 - Possible extensions
 
-![](./sdmx-vtl-v2.png)
+![](resources/sdmx-vtl-v2.png)
 
 ---
 
