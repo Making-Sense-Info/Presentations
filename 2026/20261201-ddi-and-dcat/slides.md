@@ -49,6 +49,36 @@ Note: This will only appear in the speaker notes window.
 
 - Description
 
+--
+
+### Dedicator
+
+![Dedicator home](resources/dedicator-home.png)
+
+--
+
+### H-DCAT validation report
+
+![Dedicator validation](resources/dedicator-validation.png)
+
+--
+
+### H-DCAT produced
+
+![Dedicator HealthDCAT result](resources/dedicator-HDCAT-result.png)
+
+--
+
+### Tree view
+
+![Dedicator tree](resources/dedicator-tree.png)
+
+--
+
+### Bubble view
+
+![Dedicator bubble](resources/dedicator-bubble.png)
+
 ---
 
 ## Call for contributions
