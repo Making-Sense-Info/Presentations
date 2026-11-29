@@ -1,6 +1,6 @@
 # Net salary calculation
 
-Simple documentation of the Python script in `../step1/script.py`.
+Simple documentation of the Python script in `../level1/script.py`.
 
 ## Input
 
@@ -21,12 +21,12 @@ CSV file `../data.csv` (semicolon-separated `;`):
 
 ## Output
 
-CSV file `../step1/output.csv` (same `;` separator) with the same columns plus `net`.
+CSV file `../level1/output.csv` (same `;` separator) with the same columns plus `net`.
 
 ## How to run
 
 ```sh
-python3 ../step1/script.py
+python3 ../level1/script.py
 ```
 
 ## Note

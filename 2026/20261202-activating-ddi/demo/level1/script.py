@@ -1,4 +1,4 @@
-"""Step 1 — bare CSV, no metadata.
+"""Level 1 — bare CSV, no metadata.
 
 status: 1 = private, 2 = public
 net = gross * 0.75 (private) | gross * 0.85 (public)

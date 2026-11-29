@@ -1,0 +1,249 @@
+{
+    "@graph": [
+        {
+            "@id": "http://trevas/program/2895de82-8ac6-402a-aae0-46bea187fa3e",
+            "sdth:hasProgramStep": [
+                {
+                    "@id": "http://trevas/program-step/step-file__3"
+                },
+                {
+                    "@id": "http://trevas/program-step/step-result__2"
+                },
+                {
+                    "@id": "http://trevas/program-step/step-input_with_metadata__1"
+                }
+            ],
+            "rdfs:label": "script.vtl",
+            "@type": "sdth:Program"
+        },
+        {
+            "@id": "http://trevas/program-step/step-file__3",
+            "sdth:consumesDataframe": {
+                "@id": "http://trevas/dataset/result__2"
+            },
+            "sdth:producesDataframe": {
+                "@id": "http://trevas/dataset/file__3"
+            },
+            "sdth:hasSourceCode": "writeCSV(result, \"./output.csv\");",
+            "rdfs:label": "Step 3",
+            "@type": "sdth:ProgramStep"
+        },
+        {
+            "@id": "http://trevas/program-step/step-result__2",
+            "sdth:assignsVariable": {
+                "@id": "http://trevas/variable/result__2.net"
+            },
+            "sdth:usesVariable": [
+                {
+                    "@id": "http://trevas/variable/input_with_metadata__1.gross"
+                },
+                {
+                    "@id": "http://trevas/variable/input_with_metadata__1.status"
+                }
+            ],
+            "sdth:consumesDataframe": {
+                "@id": "http://trevas/dataset/input_with_metadata__1"
+            },
+            "sdth:producesDataframe": {
+                "@id": "http://trevas/dataset/result__2"
+            },
+            "sdth:hasSourceCode": "input_with_metadata [calc\n    net := case when status = \"1\" then gross * 0.75\n                when status = \"2\" then gross * 0.85\n                else cast(null, number)\n];",
+            "rdfs:label": "Step 2",
+            "@type": "sdth:ProgramStep"
+        },
+        {
+            "@id": "http://trevas/program-step/step-input_with_metadata__1",
+            "sdth:producesDataframe": {
+                "@id": "http://trevas/dataset/input_with_metadata__1"
+            },
+            "sdth:hasSourceCode": "loadDDI(\"./DDI.xml\", \"../data.csv\");",
+            "rdfs:label": "Step 1",
+            "@type": "sdth:ProgramStep"
+        },
+        {
+            "@id": "http://trevas/variable/input_with_metadata__1.id",
+            "http://id.making-sense.info/vtl/component/hasType": "STRING",
+            "http://id.making-sense.info/vtl/component/hasRole": "IDENTIFIER",
+            "sdth:hasName": "id",
+            "rdfs:label": "id",
+            "@type": "sdth:VariableInstance"
+        },
+        {
+            "@id": "http://trevas/variable/result__2.gross",
+            "sdth:elaborationOf": {
+                "@id": "http://trevas/variable/input_with_metadata__1.gross"
+            },
+            "http://id.making-sense.info/vtl/component/hasType": "NUMBER",
+            "http://id.making-sense.info/vtl/component/hasRole": "MEASURE",
+            "sdth:hasName": "gross",
+            "rdfs:label": "gross",
+            "@type": "sdth:VariableInstance"
+        },
+        {
+            "@id": "http://trevas/variable/input_with_metadata__1.gross",
+            "http://id.making-sense.info/vtl/component/hasType": "NUMBER",
+            "http://id.making-sense.info/vtl/component/hasRole": "MEASURE",
+            "sdth:hasName": "gross",
+            "rdfs:label": "gross",
+            "@type": "sdth:VariableInstance"
+        },
+        {
+            "@id": "http://trevas/variable/input_with_metadata__1.status",
+            "http://id.making-sense.info/vtl/component/hasType": "STRING",
+            "http://id.making-sense.info/vtl/component/hasRole": "MEASURE",
+            "sdth:hasName": "status",
+            "rdfs:label": "status",
+            "@type": "sdth:VariableInstance"
+        },
+        {
+            "@id": "http://trevas/variable/file__3.net",
+            "sdth:elaborationOf": {
+                "@id": "http://trevas/variable/result__2.net"
+            },
+            "http://id.making-sense.info/vtl/component/hasType": "NUMBER",
+            "http://id.making-sense.info/vtl/component/hasRole": "MEASURE",
+            "sdth:hasName": "net",
+            "rdfs:label": "net",
+            "@type": "sdth:VariableInstance"
+        },
+        {
+            "@id": "http://trevas/variable/result__2.net",
+            "sdth:wasDerivedFrom": [
+                {
+                    "@id": "http://trevas/variable/input_with_metadata__1.gross"
+                },
+                {
+                    "@id": "http://trevas/variable/input_with_metadata__1.status"
+                }
+            ],
+            "http://id.making-sense.info/vtl/component/hasType": "NUMBER",
+            "http://id.making-sense.info/vtl/component/hasRole": "MEASURE",
+            "sdth:hasName": "net",
+            "rdfs:label": "net",
+            "@type": "sdth:VariableInstance"
+        },
+        {
+            "@id": "http://trevas/dataset/file__3",
+            "sdth:wasDerivedFrom": {
+                "@id": "http://trevas/dataset/result__2"
+            },
+            "sdth:hasVarInstance": [
+                {
+                    "@id": "http://trevas/variable/file__3.status"
+                },
+                {
+                    "@id": "http://trevas/variable/file__3.id"
+                },
+                {
+                    "@id": "http://trevas/variable/file__3.net"
+                },
+                {
+                    "@id": "http://trevas/variable/file__3.gross"
+                }
+            ],
+            "sdth:hasName": "file",
+            "rdfs:label": "file",
+            "@type": "sdth:DataframeInstance"
+        },
+        {
+            "@id": "http://trevas/dataset/result__2",
+            "sdth:wasDerivedFrom": {
+                "@id": "http://trevas/dataset/input_with_metadata__1"
+            },
+            "sdth:hasVarInstance": [
+                {
+                    "@id": "http://trevas/variable/result__2.id"
+                },
+                {
+                    "@id": "http://trevas/variable/result__2.status"
+                },
+                {
+                    "@id": "http://trevas/variable/result__2.net"
+                },
+                {
+                    "@id": "http://trevas/variable/result__2.gross"
+                }
+            ],
+            "sdth:hasName": "result",
+            "rdfs:label": "result",
+            "@type": "sdth:DataframeInstance"
+        },
+        {
+            "@id": "http://trevas/variable/file__3.status",
+            "sdth:elaborationOf": {
+                "@id": "http://trevas/variable/result__2.status"
+            },
+            "http://id.making-sense.info/vtl/component/hasType": "STRING",
+            "http://id.making-sense.info/vtl/component/hasRole": "MEASURE",
+            "sdth:hasName": "status",
+            "rdfs:label": "status",
+            "@type": "sdth:VariableInstance"
+        },
+        {
+            "@id": "http://trevas/variable/file__3.id",
+            "sdth:elaborationOf": {
+                "@id": "http://trevas/variable/result__2.id"
+            },
+            "http://id.making-sense.info/vtl/component/hasType": "STRING",
+            "http://id.making-sense.info/vtl/component/hasRole": "IDENTIFIER",
+            "sdth:hasName": "id",
+            "rdfs:label": "id",
+            "@type": "sdth:VariableInstance"
+        },
+        {
+            "@id": "http://trevas/variable/file__3.gross",
+            "sdth:elaborationOf": {
+                "@id": "http://trevas/variable/result__2.gross"
+            },
+            "http://id.making-sense.info/vtl/component/hasType": "NUMBER",
+            "http://id.making-sense.info/vtl/component/hasRole": "MEASURE",
+            "sdth:hasName": "gross",
+            "rdfs:label": "gross",
+            "@type": "sdth:VariableInstance"
+        },
+        {
+            "@id": "http://trevas/dataset/input_with_metadata__1",
+            "sdth:hasVarInstance": [
+                {
+                    "@id": "http://trevas/variable/input_with_metadata__1.gross"
+                },
+                {
+                    "@id": "http://trevas/variable/input_with_metadata__1.id"
+                },
+                {
+                    "@id": "http://trevas/variable/input_with_metadata__1.status"
+                }
+            ],
+            "sdth:hasName": "input_with_metadata",
+            "rdfs:label": "input_with_metadata",
+            "@type": "sdth:DataframeInstance"
+        },
+        {
+            "@id": "http://trevas/variable/result__2.status",
+            "sdth:elaborationOf": {
+                "@id": "http://trevas/variable/input_with_metadata__1.status"
+            },
+            "http://id.making-sense.info/vtl/component/hasType": "STRING",
+            "http://id.making-sense.info/vtl/component/hasRole": "MEASURE",
+            "sdth:hasName": "status",
+            "rdfs:label": "status",
+            "@type": "sdth:VariableInstance"
+        },
+        {
+            "@id": "http://trevas/variable/result__2.id",
+            "sdth:elaborationOf": {
+                "@id": "http://trevas/variable/input_with_metadata__1.id"
+            },
+            "http://id.making-sense.info/vtl/component/hasType": "STRING",
+            "http://id.making-sense.info/vtl/component/hasRole": "IDENTIFIER",
+            "sdth:hasName": "id",
+            "rdfs:label": "id",
+            "@type": "sdth:VariableInstance"
+        }
+    ],
+    "@context": {
+        "sdth": "http://rdf-vocabulary.ddialliance.org/sdth#",
+        "prov": "http://www.w3.org/ns/prov#",
+        "rdfs": "http://www.w3.org/2000/01/rdf-schema#"
+    }
+}
