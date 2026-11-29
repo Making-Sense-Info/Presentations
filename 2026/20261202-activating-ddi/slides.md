@@ -462,6 +462,12 @@ Target workflow inspired from SDMX:
 
 ## Step 3
 
+![Step3-0 demo](./resources/demo/step3-0.png)
+
+--
+
+## Step 3
+
 ![Step3-1 demo](./resources/demo/step3-1.png)
 
 --
