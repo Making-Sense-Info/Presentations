@@ -458,16 +458,16 @@ Target workflow inspired from SDMX:
 
 ## Level 3 & 4
 
-<video class="ms-demo-video" controls playsinline preload="metadata" style="max-width:92%;max-height:18rem;">
+<video class="ms-demo-video" controls playsinline preload="metadata" style="max-width:92%;max-height:30.6rem;">
   <source src="https://making-sense.info/videos/20261202-activating-ddi.mp4" type="video/mp4">
 </video>
 <p class="ms-demo-video-link" style="margin-top:0.75rem;font-size:0.55em;">
   <a href="https://making-sense.info/videos/20261202-activating-ddi.mp4">Watch the demo video</a>
 </p>
 
-(or backup screenshots)
-
-<p style="text-align:center;font-size:4.5em;line-height:1;margin:1.2rem 0 0;color:var(--r-main-color,#2a76dd);">↓</p>
+<p style="text-align:center;font-size:0.45em;opacity:0.55;margin:0.85rem 0 0;">
+  (or backup screenshots) <span style="color:var(--r-main-color,#2a76dd);margin-left:0.35em;">↓</span>
+</p>
 
 --
 
