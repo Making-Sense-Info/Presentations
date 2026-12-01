@@ -215,7 +215,7 @@ flowchart TB
 
 #### What works well
 
-<div style="font-size:0.60em;line-height:1.25;"><table><thead><tr><th>DDI-L</th><th>HealthDCAT-AP</th></tr></thead><tbody><tr><td><code>StudyUnit</code></td><td><code>dcat:Dataset</code></td></tr><tr><td><code>Citation/Title</code></td><td><code>dct:title</code></td></tr><tr><td><code>Citation/Publisher</code></td><td><code>dct:publisher</code></td></tr><tr><td><code>Coverage</code></td><td><code>dcat:theme</code>, <code>dct:spatial</code>, <code>dct:temporal</code></td></tr><tr><td><code>PhysicalInstance</code></td><td><code>dcat:Distribution</code></td></tr><tr><td><code>DataFileURI</code></td><td><code>dcat:accessURL</code></td></tr><tr><td><code>LogicalRecord</code> / <code>Variable</code></td><td><code>csvw:Table</code> / <code>csvw:Column</code></td></tr></tbody></table></div>
+<div style="font-size:0.60em;line-height:1.25;"><table><thead><tr><th>DDI-L</th><th>HealthDCAT-AP</th></tr></thead><tbody><tr><td><code><b>StudyUnit</b></code></td><td><code><b>dcat:Dataset</b></code></td></tr><tr><td><code>Citation/Title</code></td><td><code>dct:title</code></td></tr><tr><td><code>Citation/Publisher</code></td><td><code>dct:publisher</code></td></tr><tr><td><code>Coverage</code></td><td><code>dcat:theme</code>, <code>dct:spatial</code>, <code>dct:temporal</code></td></tr><tr><td><code><b>PhysicalInstance</b></code></td><td><code><b>dcat:Distribution</b></code></td></tr><tr><td><code>DataFileURI</code></td><td><code>dcat:accessURL</code></td></tr><tr><td><code><b>LogicalRecord</b></code> / <code><b>Variable</b></code></td><td><code><b>csvw:Table</b></code> / <code><b>csvw:Column</b></code></td></tr></tbody></table></div>
 
 --
 
@@ -242,9 +242,34 @@ Current content example:
 
 #### Still open
 
-<div style="font-size:0.55em;line-height:1.25;"><table><thead><tr><th>DDI-L</th><th>HealthDCAT-AP</th></tr></thead><tbody><tr><td>-</td><td><code>healthdcatap:populationCoverage</code></td></tr><tr><td>-</td><td><code>healthdcatap:numberOfRecords</code></td></tr><tr><td>-</td><td><code>healthdcatap:numberOfUniqueIndividuals</code></td></tr><tr><td>-</td><td><code>healthdcatap:minTypicalAge</code> / <code>maxTypicalAge</code></td></tr><tr><td>-</td><td><code>healthdcatap:retentionPeriod</code></td></tr><tr><td>-</td><td><code>healthdcatap:healthTheme</code></td></tr><tr><td>-</td><td>Dataset <code>dct:type</code></td></tr></tbody></table></div>
+<div style="font-size:0.55em;line-height:1.25;"><table><thead><tr><th>DDI-L</th><th>HealthDCAT-AP</th></tr></thead><tbody><tr><td>-</td><td><code>healthdcatap:populationCoverage</code></td></tr><tr><td>-</td><td><code>healthdcatap:numberOfRecords</code></td></tr><tr><td>-</td><td><code>healthdcatap:numberOfUniqueIndividuals</code></td></tr><tr><td>-</td><td><code>healthdcatap:minTypicalAge</code> / <code>maxTypicalAge</code></td></tr><tr><td>-</td><td><code>healthdcatap:retentionPeriod</code></td></tr><tr><td>-</td><td><code>healthdcatap:healthTheme</code></td></tr></tbody></table></div>
 
 ---
+
+### Implementation
+
+How it works:
+
+<div class="mermaid" style="width:95%">
+flowchart LR
+  DDI["DDI file"] --> XSLT["XSLT"] --> HDCAT["HealthDCAT-AP file"]
+  RULES["HealthDCAT-AP rules"] --> PLAY["ShaclPlay!"] --> VAL["Validation file"]
+  HDCAT -.->|optional| PLAY
+  classDef file fill:#dbeafe,stroke:#1d4ed8,color:#1e3a8a
+  classDef xslt fill:#fef3c7,stroke:#b45309,color:#78350f
+  classDef hdcat fill:#dcfce7,stroke:#15803d,color:#14532d
+  classDef rules fill:#ede9fe,stroke:#6d28d9,color:#4c1d95
+  classDef play fill:#ffedd5,stroke:#c2410c,color:#7c2d12
+  classDef report fill:#e5e7eb,stroke:#4b5563,color:#111827
+  class DDI file
+  class XSLT xslt
+  class HDCAT hdcat
+  class RULES rules
+  class PLAY play
+  class VAL report
+</div>
+
+--
 
 ### Dedicator
 
