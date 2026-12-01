@@ -197,19 +197,49 @@
 			});
 
 			// License footnote on the title (first) slide only — from deck.json.
-			if (license) {
-				const first = document.querySelector(".reveal .slides > section");
-				const titleSlide =
-					first?.querySelector(":scope > section") || first;
-				if (titleSlide && !titleSlide.querySelector(".ms-slide-footer")) {
-					const footer = document.createElement("footer");
+			// In print-pdf, Reveal builds .pdf-page nodes on window `load` and
+			// sizes each section to its content (centered). An absolute footer on
+			// that section lands mid-page — pin it on the first .pdf-page instead.
+			function ensureLicenseFooter() {
+				if (!license) return null;
+				let footer = document.querySelector(".ms-slide-footer");
+				if (!footer) {
+					footer = document.createElement("footer");
 					footer.className = "ms-slide-footer";
 					footer.textContent = license;
+				}
+				return footer;
+			}
+
+			function placeLicenseOnTitleSlide() {
+				const footer = ensureLicenseFooter();
+				if (!footer) return;
+				const firstHorizontal = document.querySelector(
+					".reveal .slides > section",
+				);
+				const titleSlide =
+					firstHorizontal?.querySelector(":scope > section") ||
+					firstHorizontal;
+				if (titleSlide && footer.parentElement !== titleSlide) {
 					titleSlide.appendChild(footer);
 				}
 			}
 
+			/** @returns {boolean} true when footer is on the printed page box */
+			function placeLicenseOnPdfPage() {
+				const footer = ensureLicenseFooter();
+				const firstPdfPage = document.querySelector(
+					".reveal .slides .pdf-page",
+				);
+				if (!footer || !firstPdfPage) return false;
+				if (footer.parentElement !== firstPdfPage) {
+					firstPdfPage.appendChild(footer);
+				}
+				return footer.parentElement === firstPdfPage;
+			}
+
 			if (!isPrintPdf) {
+				placeLicenseOnTitleSlide();
 				document.getElementById("pdf-export-btn")?.addEventListener("click", () => {
 					const pdfParams = new URLSearchParams(params);
 					pdfParams.set("print-pdf", "");
@@ -224,9 +254,27 @@
 				});
 			} else {
 				document.getElementById("ms-chrome")?.remove();
-				window.addEventListener("load", () => {
-					setTimeout(() => window.print(), 400);
-				});
+				// Reveal’s print layout runs on `load`; poll until .pdf-page exists.
+				const tryPrint = () => {
+					if (!placeLicenseOnPdfPage()) return false;
+					window.print();
+					return true;
+				};
+				const start = Date.now();
+				const tick = () => {
+					if (tryPrint()) return;
+					if (Date.now() - start > 8000) {
+						placeLicenseOnPdfPage();
+						window.print();
+						return;
+					}
+					setTimeout(tick, 100);
+				};
+				if (document.readyState === "complete") {
+					setTimeout(tick, 0);
+				} else {
+					window.addEventListener("load", () => setTimeout(tick, 0));
+				}
 			}
 		}
 
