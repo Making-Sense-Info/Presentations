@@ -305,13 +305,6 @@ flowchart LR
 
 ---
 
-## The future
-
-- VVD
-- "New DCAT"
-
----
-
 ## You can help
 
 - Review/improve content
@@ -324,8 +317,6 @@ Note:
 
 ---
 
-## Conclusion
-
-With image
+## Questions?
 
 ![External Image](https://ichef.bbci.co.uk/ace/standard/976/cpsprodpb/26AC/production/_107000990_grumpycat5.jpg.webp)
