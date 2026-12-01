@@ -254,6 +254,22 @@ html[data-theme="dark"] #pdf-export-btn:hover {
 	color: #fff;
 }
 
+/* Demo video: play in Reveal; PDF keeps a clickable link only */
+.ms-demo-video-link {
+	display: none;
+	text-align: center;
+}
+
+.print-pdf .ms-demo-video,
+html.reveal-print .ms-demo-video {
+	display: none !important;
+}
+
+.print-pdf .ms-demo-video-link,
+html.reveal-print .ms-demo-video-link {
+	display: block !important;
+}
+
 /* Hide chrome when exporting to PDF (?print-pdf) */
 .print-pdf .logo,
 .print-pdf .ms-chrome {
