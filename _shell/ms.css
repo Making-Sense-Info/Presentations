@@ -84,9 +84,12 @@ html[data-theme="dark"] .reveal .slide-number {
 /*
   Tall slides: scroll inside the slide when content overflows.
   Short slides: unchanged (overflow:auto shows no scrollbar; safe center keeps vertical centering).
+
+  Do not apply height:100%!important under print-pdf / reveal-print — that overrides
+  Reveal’s inline slide size, collapses the box, and pulls .ms-slide-footer up into the content.
 */
-.reveal .slides > section,
-.reveal .slides > section > section {
+html:not(.print-pdf):not(.reveal-print) .reveal .slides > section,
+html:not(.print-pdf):not(.reveal-print) .reveal .slides > section > section {
 	/* Do not set position here — Reveal needs absolute on slides. */
 	height: 100% !important;
 	max-height: 100%;
@@ -261,11 +264,23 @@ html[data-theme="dark"] #pdf-export-btn:hover {
   PDF / print: keep one slide = one page.
   Do not expand scrollable slides onto extra pages (that caused blank pages).
   Clip overflow instead — same framing as the on-screen slide viewport.
+  Leave height to Reveal’s inline styles so absolute footers stay at the page bottom.
 */
 .print-pdf .reveal .slides > section,
-.print-pdf .reveal .slides > section > section {
+.print-pdf .reveal .slides > section > section,
+html.reveal-print .reveal .slides > section,
+html.reveal-print .reveal .slides > section > section {
 	overflow: hidden !important;
 	overscroll-behavior: auto;
+}
+
+.print-pdf .reveal .slides section .ms-slide-footer,
+html.reveal-print .reveal .slides section .ms-slide-footer {
+	position: absolute;
+	left: 1.25rem;
+	right: 1.25rem;
+	bottom: 0.65rem;
+	z-index: 2;
 }
 
 @media print {
