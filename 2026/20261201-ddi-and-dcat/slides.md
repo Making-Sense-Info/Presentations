@@ -212,16 +212,37 @@ flowchart TB
 --
 
 ### Attribute mappings
+
 #### What works well
 
-Examples
+<div style="font-size:0.60em;line-height:1.25;"><table><thead><tr><th>DDI-L</th><th>HealthDCAT-AP</th></tr></thead><tbody><tr><td><code>StudyUnit</code></td><td><code>dcat:Dataset</code></td></tr><tr><td><code>Citation/Title</code></td><td><code>dct:title</code></td></tr><tr><td><code>Citation/Publisher</code></td><td><code>dct:publisher</code></td></tr><tr><td><code>Coverage</code></td><td><code>dcat:theme</code>, <code>dct:spatial</code>, <code>dct:temporal</code></td></tr><tr><td><code>PhysicalInstance</code></td><td><code>dcat:Distribution</code></td></tr><tr><td><code>DataFileURI</code></td><td><code>dcat:accessURL</code></td></tr><tr><td><code>LogicalRecord</code> / <code>Variable</code></td><td><code>csvw:Table</code> / <code>csvw:Column</code></td></tr></tbody></table></div>
 
 --
 
 ### Attribute mappings
+
 #### What works less well
 
-Examples
+<div style="font-size:0.60em;line-height:1.25;"><table><thead><tr><th>DDI-L</th><th>HealthDCAT-AP</th></tr></thead><tbody><tr><td><code>UserAttributePair</code> (CustomField) *</td><td><code>healthdcatap:healthCategory</code></td></tr><tr><td><code>UserAttributePair</code> (CustomField)</td><td><code>healthdcatap:hdab</code></td></tr><tr><td><code>UserAttributePair</code> (CustomField)</td><td><code>dcatap:applicableLegislation</code></td></tr><tr><td><code>UserAttributePair</code> (CustomField)</td><td><code>dcat:version</code></td></tr><tr><td>…</td><td>…</td></tr></tbody></table></div>
+
+* 🤒 UAP are string based ([proposal](https://github.com/ddialliance/ddimodel/issues/116) by Dan)
+
+Current content example:
+
+```xml
+<r:UserAttributePair xmlns:r="ddi:reusable:3_3">
+    <r:AttributeKey>extension:CustomField</r:AttributeKey>
+    <r:AttributeValue>{"ValueType":1,"Title":{"en":"...","fr":"..."},"Description":{"en":"healthdcatap:healthCategory","fr":"healthdcatap:healthCategory"},"MultilingualStringValue":{"en":"...","fr":"..."}}</r:AttributeValue>
+</r:UserAttributePair>
+```
+
+--
+
+### Attribute mappings
+
+#### Still open
+
+<div style="font-size:0.55em;line-height:1.25;"><table><thead><tr><th>DDI-L</th><th>HealthDCAT-AP</th></tr></thead><tbody><tr><td>-</td><td><code>healthdcatap:populationCoverage</code></td></tr><tr><td>-</td><td><code>healthdcatap:numberOfRecords</code></td></tr><tr><td>-</td><td><code>healthdcatap:numberOfUniqueIndividuals</code></td></tr><tr><td>-</td><td><code>healthdcatap:minTypicalAge</code> / <code>maxTypicalAge</code></td></tr><tr><td>-</td><td><code>healthdcatap:retentionPeriod</code></td></tr><tr><td>-</td><td><code>healthdcatap:healthTheme</code></td></tr><tr><td>-</td><td>Dataset <code>dct:type</code></td></tr></tbody></table></div>
 
 ---
 
