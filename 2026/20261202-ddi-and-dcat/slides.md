@@ -264,18 +264,25 @@ flowchart LR
   DDI["DDI file"] --> XSLT["XSLT"] --> HDCAT["HealthDCAT-AP file"]
   RULES["HealthDCAT-AP rules"] --> PLAY["ShaclPlay!"] --> VAL["Validation file"]
   HDCAT -.->|optional| PLAY
+  HDCAT -.->|optional| PUB["publish"] --> STORE["RDF TripleStore"] --> DEDI["Dedissemination"]
   classDef file fill:#dbeafe,stroke:#1d4ed8,color:#1e3a8a
   classDef xslt fill:#fef3c7,stroke:#b45309,color:#78350f
   classDef hdcat fill:#dcfce7,stroke:#15803d,color:#14532d
   classDef rules fill:#ede9fe,stroke:#6d28d9,color:#4c1d95
   classDef play fill:#ffedd5,stroke:#c2410c,color:#7c2d12
   classDef report fill:#e5e7eb,stroke:#4b5563,color:#111827
+  classDef pub fill:#fce7f3,stroke:#be185d,color:#9d174d
+  classDef store fill:#e0f2fe,stroke:#0369a1,color:#0c4a6e
+  classDef dedi fill:#ecfccb,stroke:#4d7c0f,color:#365314
   class DDI file
   class XSLT xslt
   class HDCAT hdcat
   class RULES rules
   class PLAY play
   class VAL report
+  class PUB pub
+  class STORE store
+  class DEDI dedi
 </div>
 
 --
