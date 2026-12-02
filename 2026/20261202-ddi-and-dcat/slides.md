@@ -4,10 +4,6 @@
 
 _Franck Cotton - Making Sense_
 
-<p style="margin-top:2.75rem;font-size:0.42em;opacity:0.45;letter-spacing:0.02em;">
-  <a href="https://making-sense-info.github.io/Presentations/2026/20261202-ddi-and-dcat/" style="color:inherit;text-decoration:underline;text-underline-offset:0.15em;">Interactive slides</a>
-</p>
-
 ---
 
 ## What is DCAT?
