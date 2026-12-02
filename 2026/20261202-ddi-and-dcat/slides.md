@@ -315,6 +315,24 @@ flowchart LR
 
 ![Dedicator bubble](resources/dedicator-bubble.png)
 
+--
+
+### Publish feature
+
+![Dedicator publish](resources/dedicator-publish.png)
+
+--
+
+### Dedissemination
+
+![Dedissemination home](resources/dedissemination-home.png)
+
+--
+
+### Dedissemination
+
+![Dedissemination dataset](resources/dedissemination-dataset.png)
+
 ---
 
 ## You can help
