@@ -368,6 +368,8 @@ Document the dataset **a priori** in DDI:
 | Type | `ValueRepresentation` on `Variable` |
 | Code list | `CodeRepresentation` -> `CodeList` |
 
+<p style="font-size:0.42em;opacity:0.55;margin-top:1.5rem;">(Thanks to CASD for contribution/co-funding)</p>
+
 --
 
 ### DDI content

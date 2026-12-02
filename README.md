@@ -11,9 +11,9 @@ Live catalog on GitHub Pages: [making-sense-info.github.io/Presentations](https:
 ### 2026
 
 - 28/05/2026 - [Vtl Malakoff](./2026/20260528-vtl-malakoff/slides.md)
-- 02/12/2026 - [EDDI: Activating DDI](./2026/20261202-activating-ddi/slides.md)
-- 02/12/2026 - [EDDI: DDI and DCAT](./2026/20261202-ddi-and-dcat/slides.md)
 - 02/12/2026 - [EDDI: Who measures the measurements?](./2026/20261202-measurement/slides.md)
+- 02/12/2026 - [EDDI: DDI and DCAT](./2026/20261202-ddi-and-dcat/slides.md)
+- 02/12/2026 - [EDDI: Activating DDI](./2026/20261202-activating-ddi/slides.md)
 
 ### 2025
 
