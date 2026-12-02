@@ -269,7 +269,7 @@ Introducing standards for the transformation:
 - dataset level
 - made for business users
 - metadata oriented:
-  - [GSIM](https://unece.org/statistics/modernstats/gsim) compliant add link
+  - [GSIM](https://unece.org/statistics/modernstats/gsim) compliant
   - based on types, roles and value domains
 - part of the SDMX standard
 
