@@ -75,7 +75,7 @@ Note:
 
 --
 
-### What is a DCAT Application Profile
+### What is a DCAT Application Profile?
 
 - Additional classes/properties
 - Stricter cardinalities
@@ -88,7 +88,7 @@ Note:
 
 --
 
-### Shortcommings
+### Shortcomings
 
 - No variable-level documentation
 - Limited possibilities for additional metadata
@@ -114,7 +114,7 @@ Note:
 Note:
 - Why am I talking about DCAT in a DDI conference?
 - FAIR
-  - By definition, catalogues implemnent Findable and Accessible
+  - By definition, catalogues implement Findable and Accessible
   - Interoperable and Reusable more difficult, necessitate variable-level documentation with concept references
   - Keynote by Christine: referencing statistical classification fosters reusability
 - [DCAT-AP now an ETSI standard](https://interoperable-europe.ec.europa.eu/interoperable-europe/news/etsi-standard-establishes-dcat-ap-reference-model) ([here](https://www.etsi.org/deliver/etsi_en/304100_304199/304199/01.01.01_60/en_304199v010101p.pdf))
@@ -123,7 +123,7 @@ Note:
 
 ---
 
-## DDI can help
+## Can DDI help?
 
 - Facilitate the production of DCAT metadata for DDI-documented data?
 
@@ -138,6 +138,7 @@ Note:
 - Resources and guidelines to help produce DCAT metadata for DDI-documented data
 - Source: any DDI version (Codebook, Lifecycle, CDI)
 - Target: any DCAT application profile
+- Open repository: https://github.com/Making-Sense-Info/Dedicate
 
 --
 
@@ -164,8 +165,11 @@ flowchart TB
 
 ## Focus on health data
 
-- EHDS
-- Primary and secondary use
+- European Health Data Space
+  - First sectorial data space
+  - [Regulation](https://health.ec.europa.eu/ehealth-digital-health-and-care/european-health-data-space-regulation-ehds_en) published in March 2025
+- Standards for primary and secondary use
+  - EEHRxF (HL7 FHIR) and HealthDCAT-AP
 
 Note:
 - Most EHDS secondary-use rules apply from March 2029, following access-body designations in 2027, with additional categories (such as omics, clinical trial, and certain registry/cohort data) scheduled for 2031
@@ -174,16 +178,17 @@ Note:
 
 ### HealthDCAT-AP
 
-- variables
-- quality label
-- health data category, coding system
+- data access level, legal and governance information 
+- variables (using CSV on the Web)
+- quality label (based on DQV)
+- health data category, coding systems...
 
 Note:
 - Coding system refers to standardised coding schemes used to encode data elements within the dataset (e.g. ICD-10-CM, SNOMED-CT...)
 
 ---
 
-### Dedicate use case
+### Dedicate use case:
 ### DDI-L to HealthDCAT-AP
 
 --
