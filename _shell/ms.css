@@ -104,19 +104,41 @@ html:not(.print-pdf):not(.reveal-print) .reveal .slides > section > section {
 	align-items: stretch;
 }
 
-/* Subtle scrollbar, only visible when overflowing */
+/*
+  Scrollbars: no permanent gutter (Firefox/Safari show one with overflow:auto +
+  custom width even when content fits; Chrome overlay usually hides it).
+  Trackpad/wheel still scroll; thumb appears on hover / focus-within.
+*/
 .reveal .slides section {
+	scrollbar-width: none;
+}
+
+.reveal .slides section:hover,
+.reveal .slides section:focus-within {
 	scrollbar-width: thin;
 	scrollbar-color: rgba(127, 127, 127, 0.45) transparent;
 }
 
 .reveal .slides section::-webkit-scrollbar {
+	width: 0;
+	height: 0;
+	background: transparent;
+}
+
+.reveal .slides section:hover::-webkit-scrollbar,
+.reveal .slides section:focus-within::-webkit-scrollbar {
 	width: 8px;
+	height: 8px;
 }
 
 .reveal .slides section::-webkit-scrollbar-thumb {
-	background: rgba(127, 127, 127, 0.45);
+	background: transparent;
 	border-radius: 999px;
+}
+
+.reveal .slides section:hover::-webkit-scrollbar-thumb,
+.reveal .slides section:focus-within::-webkit-scrollbar-thumb {
+	background: rgba(127, 127, 127, 0.45);
 }
 
 .reveal .logo {
